@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Moon, Sparkles, Sun, Check } from 'lucide-react';
 import { User } from 'firebase/auth';
+import { PWAInstallButton } from './PWAInstallControls';
 
 interface AuthScreenProps {
   onGoogleSignIn: () => Promise<void>;
@@ -106,6 +107,10 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({ onGoogleSignIn, loading,
           <p className="mt-4 text-xs text-[#80566C]/80 dark:text-[#F8E8EF]/60 text-center">
             Your records are encrypted in transit and isolated to your personal account.
           </p>
+
+          <div className="mt-4 flex justify-center">
+            <PWAInstallButton variant="compact" />
+          </div>
 
           <footer className="mt-6 pt-4 border-t border-[#E9D8C5]/60 dark:border-[#3D2D36] text-center text-xs text-[#80566C]/80 dark:text-[#F8E8EF]/60">
             © 2026 HER ERA AI · Developed by Pratibha Bharti

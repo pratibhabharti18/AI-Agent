@@ -103,6 +103,7 @@ import {
   JournalRomanticiseModule,
   SettingsModule,
 } from './components/JournalAnalyticsCalendar';
+import { OfflineIndicator, PWAInstallButton } from './components/PWAInstallControls';
 
 function computeHabitStreak(completedDates: string[], restDays: number[]): { current: number } {
   const doneSet = new Set(completedDates);
@@ -443,14 +444,17 @@ function HerEraAppInner() {
           </div>
         </div>
 
-        <button
-          type="button"
-          onClick={() => handleUpdatePrefs({ darkMode: !prefs.darkMode })}
-          className="mt-6 w-full flex items-center justify-center gap-2 py-2.5 rounded-xl border border-[#E9D8C5] dark:border-[#3D2D36] text-xs font-medium"
-        >
-          {prefs.darkMode ? <Sun className="w-3.5 h-3.5 text-[#D98BB7]" /> : <MoonStar className="w-3.5 h-3.5" />}
-          {prefs.darkMode ? 'Daylight Theme' : 'Evening Theme'}
-        </button>
+        <div className="mt-6 space-y-2">
+          <PWAInstallButton variant="full" />
+          <button
+            type="button"
+            onClick={() => handleUpdatePrefs({ darkMode: !prefs.darkMode })}
+            className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl border border-[#E9D8C5] dark:border-[#3D2D36] text-xs font-medium"
+          >
+            {prefs.darkMode ? <Sun className="w-3.5 h-3.5 text-[#D98BB7]" /> : <MoonStar className="w-3.5 h-3.5" />}
+            {prefs.darkMode ? 'Daylight Theme' : 'Evening Theme'}
+          </button>
+        </div>
       </aside>
 
       {/* Mobile Compact Top Header (<= 52px to respect 15% sticky budget) */}
@@ -463,6 +467,7 @@ function HerEraAppInner() {
           HER ERA AI
         </button>
         <div className="flex items-center gap-2 shrink-0">
+          <PWAInstallButton variant="compact" />
           <button
             type="button"
             onClick={() => setRoute('settings')}
@@ -742,6 +747,8 @@ function HerEraAppInner() {
           );
         })}
       </nav>
+
+      <OfflineIndicator />
     </div>
   );
 }

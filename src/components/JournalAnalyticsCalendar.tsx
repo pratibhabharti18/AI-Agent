@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { Calendar, MoonStar, Sparkles, Sun } from 'lucide-react';
+import { PWAInstallButton } from './PWAInstallControls';
 import {
   CalendarEventItem,
   DailyTask,
@@ -543,6 +544,18 @@ export const SettingsModule: React.FC<{
           >
             {importing ? 'Importing...' : 'Load Sample Pack'}
           </button>
+        </div>
+
+        <div className="pt-4 border-t border-[#E9D8C5]/60 dark:border-[#3D2D36] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <p className="text-sm font-semibold">Android & Mobile App</p>
+            <p className="text-xs text-[#80566C] dark:text-[#F8E8EF]/70">
+              Install HER ERA AI to your Android home screen for standalone full-screen mode and offline caching.
+            </p>
+          </div>
+          <div className="sm:w-48 shrink-0">
+            <PWAInstallButton variant="full" />
+          </div>
         </div>
 
         <div className="pt-4 border-t border-[#E9D8C5]/60 dark:border-[#3D2D36] flex items-center justify-between gap-4">

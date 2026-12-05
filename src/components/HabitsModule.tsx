@@ -68,6 +68,16 @@ export const HabitsModule: React.FC<HabitsModuleProps> = ({
     setShowForm(false);
   };
 
+  const currentMonthMeta = useMemo(() => {
+    const now = new Date();
+    const year = now.getFullYear();
+    const monthIdx = now.getMonth();
+    const monthPrefix = `${year}-${String(monthIdx + 1).padStart(2, '0')}`;
+    const daysInMonth = new Date(year, monthIdx + 1, 0).getDate();
+    const monthLabel = now.toLocaleDateString('en-US', { month: 'long' });
+    return { monthPrefix, daysInMonth, monthLabel };
+  }, []);
+
   const bestStreak = habits.reduce((m, h) => Math.max(m, h.longestStreak), 0);
   const activeStreak = habits.reduce((m, h) => Math.max(m, h.currentStreak), 0);
   const completedTodayCount = habits.filter((h) => h.completedDates.includes(today)).length;
@@ -259,6 +269,13 @@ export const HabitsModule: React.FC<HabitsModuleProps> = ({
           {habits.map((habit) => {
             const doneToday = habit.completedDates.includes(today);
             const restDayNames = habit.restDays.map((d) => WEEKDAYS[d]).join(', ') || 'None';
+            const completedThisMonth = new Set(
+              habit.completedDates.filter((d) => d.startsWith(currentMonthMeta.monthPrefix))
+            ).size;
+            const monthlyPct = Math.min(
+              100,
+              Math.round((completedThisMonth / currentMonthMeta.daysInMonth) * 100)
+            );
             return (
               <div
                 key={habit.id}
@@ -307,8 +324,34 @@ export const HabitsModule: React.FC<HabitsModuleProps> = ({
                   </div>
                 </div>
 
+                {/* Current Month Consistency Progress Bar */}
+                <div className="space-y-1.5 pt-1">
+                  <div className="flex items-center justify-between text-xs">
+                    <span className="font-medium text-[#80566C] dark:text-[#F8E8EF]/80">
+                      {currentMonthMeta.monthLabel} Consistency
+                    </span>
+                    <span className="font-mono-num text-[#42353C] dark:text-[#F8E8EF]">
+                      {completedThisMonth} / {currentMonthMeta.daysInMonth} days ·{' '}
+                      <strong className="text-[#80566C] dark:text-[#D98BB7]">{monthlyPct}%</strong>
+                    </span>
+                  </div>
+                  <div
+                    role="progressbar"
+                    aria-valuenow={monthlyPct}
+                    aria-valuemin={0}
+                    aria-valuemax={100}
+                    aria-label={`${habit.title} ${currentMonthMeta.monthLabel} consistency ${monthlyPct}%`}
+                    className="h-2.5 w-full rounded-full bg-[#F8E8EF] dark:bg-[#1D151A] border border-[#E9D8C5]/70 dark:border-[#3D2D36] overflow-hidden"
+                  >
+                    <div
+                      className="h-full rounded-full bg-gradient-to-r from-[#D98BB7] to-[#80566C] transition-all duration-500"
+                      style={{ width: `${monthlyPct}%` }}
+                    />
+                  </div>
+                </div>
+
                 {/* 35-Day Visual Habit Calendar */}
-                <div className="grid grid-cols-7 sm:grid-cols-14 lg:grid-cols-35 gap-1.5 pt-2">
+                <div className="grid grid-cols-7 sm:grid-cols-14 lg:grid-cols-35 gap-1.5 pt-1">
                   {last35Days.map((cell) => {
                     const isDone = habit.completedDates.includes(cell.date);
                     const isRest = habit.restDays.includes(cell.weekday);
